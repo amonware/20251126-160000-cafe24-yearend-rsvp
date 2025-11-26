@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카페24 2025 송년회 참석 신청</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 500px; margin: 0 auto; }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+        .subtitle {
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .form-group { margin-bottom: 20px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        input:focus, select:focus {
+            border-color: #2a5298;
+            outline: none;
+        }
+        .radio-group {
+            display: flex;
+            gap: 10px;
+        }
+        .radio-group label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: normal;
+            transition: all 0.3s;
+        }
+        .radio-group input { display: none; }
+        .radio-group input:checked + span {
+            background: #2a5298;
+            color: white;
+        }
+        .radio-group span {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .btn:hover { transform: scale(1.02); }
+        .success {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .admin-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+        }
+        .admin-link:hover { color: white; }
+        .guest-input { display: none; }
+        .guest-input.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 카페24 2025 송년회</h1>
+        <p class="subtitle">12월 20일 금요일 오후 6시 | 본사 대강당</p>
+
+        <div class="card">
+            <div id="success" class="success">신청이 완료되었습니다!</div>
+
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label>이름 *</label>
+                    <input type="text" name="name" required placeholder="홍길동">
+                </div>
+
+                <div class="form-group">
+                    <label>부서 *</label>
+                    <select name="department" required>
+                        <option value="">선택해주세요</option>
+                        <option value="개발팀">개발팀</option>
+                        <option value="기획팀">기획팀</option>
+                        <option value="디자인팀">디자인팀</option>
+                        <option value="마케팅팀">마케팅팀</option>
+                        <option value="영업팀">영업팀</option>
+                        <option value="인사팀">인사팀</option>
+                        <option value="경영지원팀">경영지원팀</option>
+                        <option value="기타">기타</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>참석 여부 *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="attending" value="yes" required><span>참석</span></label>
+                        <label><input type="radio" name="attending" value="no"><span>불참</span></label>
+                        <label><input type="radio" name="attending" value="maybe"><span>미정</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group guest-input" id="guestInput">
+                    <label>동반인 수</label>
+                    <select name="guests">
+                        <option value="0">없음</option>
+                        <option value="1">1명</option>
+                        <option value="2">2명</option>
+                        <option value="3">3명</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">신청하기</button>
+            </form>
+        </div>
+
+        <a href="/admin.html" class="admin-link">관리자 페이지 →</a>
+    </div>
+
+    <script>
+        const form = document.getElementById('rsvpForm');
+        const guestInput = document.getElementById('guestInput');
+
+        document.querySelectorAll('input[name="attending"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                guestInput.classList.toggle('show', e.target.value === 'yes');
+            });
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            data.guests = parseInt(data.guests) || 0;
+
+            try {
+                const res = await fetch('/api/rsvp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    document.getElementById('success').style.display = 'block';
+                    form.reset();
+                    guestInput.classList.remove('show');
+                    setTimeout(() => {
+                        document.getElementById('success').style.display = 'none';
+                    }, 3000);
+                }
+            } catch (err) {
+                alert('신청 중 오류가 발생했습니다.');
+            }
+        });
+    </script>
+</body>
+</html>
